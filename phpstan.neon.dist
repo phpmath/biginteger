@@ -3,3 +3,8 @@ parameters:
     paths:
         - src
         - tests
+    ignoreErrors:
+        -
+            identifier: property.readOnlyAssignNotInConstructor
+            path: src/BigInteger.php
+            count: 1

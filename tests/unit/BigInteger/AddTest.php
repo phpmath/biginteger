@@ -13,6 +13,8 @@ use PHPMath\BigInteger\BigInteger;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 
+use function strlen;
+
 #[CoversMethod(BigInteger::class, 'add')]
 #[CoversMethod(BigInteger::class, 'fromGmp')]
 final class AddTest extends TestCase
@@ -96,6 +98,22 @@ final class AddTest extends TestCase
 
         // Assert
         static::assertSame('1111111111111111111111111111110', $result->value());
+    }
+
+    public function testResultBehavesLikeConstructedNumber(): void
+    {
+        // Arrange
+        $base = (new BigInteger(2))->pow(4000);
+        $one = new BigInteger(1);
+
+        // Act
+        $result = $base->add($one)->subtract($one);
+
+        // Assert
+        static::assertTrue($result->equals($base));
+        static::assertTrue($result->equals(new BigInteger($base->value())));
+        static::assertSame($base->value(), $result->value());
+        static::assertSame(1205, strlen($result->value()));
     }
 
     public function testAddIsCommutative(): void
