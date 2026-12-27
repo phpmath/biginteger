@@ -24,8 +24,8 @@
     },
     "require-dev": {
         "phpmath/coding-standard": "^2.0",
-        "phpstan/phpstan": "^2.3",
-        "phpunit/phpunit": "^13.4"
+        "phpstan/phpstan": "^2.4.1",
+        "phpunit/phpunit": "^13.5.5"
     },
     "autoload": {
         "psr-4": {
